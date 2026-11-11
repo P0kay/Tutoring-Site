@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation"
 
 function TutorProfile() {
     const searchParams = useSearchParams()
@@ -119,11 +120,10 @@ function TutorProfile() {
             </section>
         );
     }
-
     return (
         <section className="flex flex-col gap-6">
             <div className="rounded-4xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                <div className="flex flex-col gap-5 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-5 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between relative">
                     <div className="flex items-center gap-4">
                         <img
                             src="/blank_profile_picture.png"
@@ -139,9 +139,18 @@ function TutorProfile() {
                             </div>
                         </figcaption>
                     </div>
-                    <div className="rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
-                        {tutor.is_online ? "Online now" : "Offline"}
+                    <div className="flex items-center justify-between gap-3 sm:justify-end">
+                        <div className={`rounded-full border border-slate-200 px-3 py-1 text-xs font-medium ${tutor.is_online ? "text-green-900 bg-green-200" : "text-red-900 bg-red-200"}`}>
+                            {tutor.is_online ? "Online now" : "Offline"}
+                        </div>
                     </div>
+                    <Link
+                        href={`/chat?${searchParams.toString()}`}
+                        type="button"
+                        className="inline-flex items-center justify-center rounded-md border border-slate-900 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-all hover:-translate-y-px hover:bg-slate-700 hover:shadow-sm cursor-pointer"
+                    >
+                        Chat now
+                    </Link>
                 </div>
                 {tutorPrice && tutorPrice.length > 0 && (
                     <div className="flex flex-col gap-4 mt-4">

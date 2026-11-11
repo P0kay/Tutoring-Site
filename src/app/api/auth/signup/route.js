@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import { getSql } from '@/app/lib/db';
 import { getBaseUrl } from '@/app/lib/url-generation';
+import { Resend } from 'resend';
 
 
 
@@ -12,7 +13,16 @@ export async function POST(req) {
         async function sendVerificationEmail(email, token) {
             const baseUrl = getBaseUrl(req);
             const link = `${baseUrl}/api/auth/verify-email?token=${token}`;
-            console.log(`Verify email for ${email}: ${link}`);
+
+            const resend = new Resend(process.env.RESEND_API_KEY);
+
+            resend.emails.send({
+                from: 'tutoringsite.edu@gmail.com',
+                to: email,
+                subject: 'Activation link',
+                html: `Activation link: ${link}`
+            });
+            // console.log(`Verify email for ${email}: ${link}`);
         }
         const { email, password, type, birth_date } = await req.json();
 

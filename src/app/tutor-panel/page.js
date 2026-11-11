@@ -5,9 +5,9 @@ import Forbidden from '../components/forbidden';
 import Unauthorized from '../components/unauthorized';
 
 const LEVEL_LABELS = {
-  primary: 'Szkoła podstawowa',
-  hs_base: 'Szkoła średnia (podstawa)',
-  hs_ext: 'Szkoła średnia (rozszerzenie)',
+  primary: 'Primary School',
+  hs_base: 'High School (Basic Level)',
+  hs_ext: 'High School (Advanced Level)',
 };
 
 export default function TutorPanel() {
@@ -168,21 +168,32 @@ export default function TutorPanel() {
         <div className="flex flex-wrap gap-4">
           {Object.entries(tutorSubjects).map(([subjectUuid, subject]) => (
             <div key={subjectUuid} className="rounded-2xl p-4 w-72 bg-white shadow-sm ring-1 ring-gray-200">
-              <p className="font-semibold">{subject.name}</p>
+              <p className="inline-flex bg-slate-50 px-3 py-1 text-[18px] font-semibold text-slate-800">
+                {subject.name}
+              </p>
 
-              <div className="mt-2 space-y-2">
-                {(subject.levels || []).map((lvl) => (
-                  <label key={`${subjectUuid}-${lvl}`} className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={(selectedTutorSubjects[subjectUuid]?.levels || []).includes(lvl)}
-                      onChange={(e) => handleSubjectLevelToggle(subjectUuid, lvl, e.target.checked)}
-                    />
-                    <span className="text-sm text-gray-700">
+              <div className="mt-3 flex flex-wrap gap-2">
+                {(subject.levels || []).map((lvl) => {
+                  const isSelected = (selectedTutorSubjects[subjectUuid]?.levels || []).includes(lvl);
+                  return (
+                    <label
+                      key={`${subjectUuid}-${lvl}`}
+                      className={`inline-flex cursor-pointer select-none items-center rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
+                        isSelected
+                          ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:border-slate-200 hover:bg-slate-200 hover:text-slate-600'
+                          : 'border-slate-200 bg-slate-100 text-slate-600 hover:border-slate-300 hover:bg-emerald-50'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        className="sr-only"
+                        checked={isSelected}
+                        onChange={(e) => handleSubjectLevelToggle(subjectUuid, lvl, e.target.checked)}
+                      />
                       {LEVEL_LABELS[lvl] || lvl}
-                    </span>
-                  </label>
-                ))}
+                    </label>
+                  );
+                })}
               </div>
             </div>
           ))}

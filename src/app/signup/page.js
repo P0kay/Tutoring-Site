@@ -125,7 +125,7 @@ function SignUp() {
                 <span className="flex gap-4 text-xs">
                     <input type="checkbox" required />
                     <label>
-                        Zapoznałem(-am) się z <Link href='terms-of-service' className="underline">Regulaminem</Link> oraz Polityką prywatności i akceptuję ich postanowienia.
+                        I have read and understood the <Link href='terms-of-service' className="underline"> Terms and Conditions </Link> and the Privacy Policy, and I accept their provisions
                     </label>
                 </span>
             </form>
