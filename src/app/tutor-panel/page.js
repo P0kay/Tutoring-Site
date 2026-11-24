@@ -200,11 +200,6 @@ export default function TutorPanel() {
         </div>
       )}
 
-      <div className="rounded-2xl p-4 bg-white shadow-sm ring-1 ring-gray-200">
-        <p className="font-semibold mb-2 ">Selected object (to send later)</p>
-        <pre className="text-sm overflow-auto">{JSON.stringify(selectedForSend, null, 2)}</pre>
-      </div>
-
       <button
         type="submit"
         disabled={submitting}

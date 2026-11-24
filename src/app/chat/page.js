@@ -169,7 +169,7 @@ function Chat() {
                       key={user.uuid}
                       type="button"
                       onClick={() => selectConversation(user)}
-                      className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${
+                      className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors cursor-pointer ${
                         isSelected
                           ? 'bg-slate-100'
                           : 'hover:bg-slate-50'
