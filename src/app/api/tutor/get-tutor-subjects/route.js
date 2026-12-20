@@ -28,9 +28,21 @@ export async function GET() {
             [user.uuid]
         );
         const tutorSubjects = unflattenSubjects(tutorSubjectsRaw)
+        const onlineSubjectsRaw = await sql.query(
+            `
+      SELECT
+        s.uuid, s.key, tos.level
+        FROM tutor_online_subjects tos
+        JOIN subjects s ON s.uuid = tos.subject_uuid
+        WHERE tos.user_uuid = $1::uuid
+      `,
+            [user.uuid]
+        );
+        const onlineSubjects = unflattenSubjects(onlineSubjectsRaw)
         return NextResponse.json(
             {
-                tutorSubjects
+                tutorSubjects,
+                onlineSubjects
             },
             { status: 200 }
         );

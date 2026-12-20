@@ -22,7 +22,7 @@ export async function POST(req) {
                 subject: 'Activation link',
                 html: `Activation link: ${link}`
             });
-            // console.log(`Verify email for ${email}: ${link}`);
+            console.log(`Verify email for ${email}: ${link}`);
         }
         const { email, password, type, birth_date } = await req.json();
 

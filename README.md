@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Realtime chat
+
+The chat uses Socket.IO for live message delivery. Run the app with `npm run dev`
+or `npm start`; both commands start the custom Node.js server that serves Next.js
+and Socket.IO on the same host and port. Set `DATABASE_URL` to the application's
+Neon database URL so the server can authenticate sessions and persist messages.
+
+Because Socket.IO requires a persistent Node.js server, deploy this configuration
+to a Node.js host that supports long-lived connections rather than a serverless
+Next.js platform.
+
 ## Getting Started
 
 First, run the development server:

@@ -49,7 +49,7 @@ export default function HeaderNavigation({ userType }) {
   return (
     <>
       <nav className="hidden items-center gap-3 lg:flex" aria-label="Main navigation">
-        {xisAuthenticated &&
+        {isAuthenticated &&
           <Link
             href='chat'
             className="inline-flex size-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-800 transition-colors hover:bg-slate-100"

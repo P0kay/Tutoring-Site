@@ -3,18 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node server.mjs --dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node server.mjs",
     "lint": "eslint"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
     "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
     "next": "16.0.7",
+    "nodemailer": "^10.6.8",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "resend": "^6.12.4",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
     "uuid": "^13.0.0"
   },
   "devDependencies": {

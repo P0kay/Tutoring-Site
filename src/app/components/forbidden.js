@@ -1,6 +1,6 @@
 function Forbidden() {
     return (
-        <div className="flex items-center justify-center bg-gray-50 h-full">
+        <div className="flex items-center justify-center h-full">
             <div className="text-center">
                 <h1 className="text-5xl font-semibold text-gray-800 mb-4">
                     403
